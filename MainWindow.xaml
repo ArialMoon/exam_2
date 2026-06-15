@@ -1,0 +1,66 @@
+﻿<Window x:Class="exam_2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:exam_2"
+        mc:Ignorable="d"
+        Title="Let's draw ellips :)" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="10" Background="LightGray">
+            <TextBlock Text="Выберите цвет: " VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Bold"/>
+            <Button Content="Красный" Margin="5" Width="80" 
+            Command="{Binding ChangeColorCommand}" CommandParameter="Red"
+            Background="Red" Foreground="White"/>
+
+            <Button Content="Зеленый" Margin="5" Width="80" 
+            Command="{Binding ChangeColorCommand}" CommandParameter="Green"
+            Background="Green" Foreground="White"/>
+
+            <Button Content="Синий" Margin="5" Width="80" 
+            Command="{Binding ChangeColorCommand}" CommandParameter="Blue"
+            Background="Blue" Foreground="White"/>
+
+            <Button Content="Желтый" Margin="5" Width="80" Background="Yellow"
+            Command="{Binding ChangeColorCommand}" CommandParameter="Yellow"/>
+        </StackPanel>
+
+
+        <Canvas Grid.Row="1" Background="White" Margin="10" 
+                MouseLeftButtonDown="Canvas_MouseLeftButtonDown">
+
+            <ItemsControl ItemsSource="{Binding Ellipses}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Canvas />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Ellipse Width="{Binding Width}" 
+                         Height="{Binding Height}" 
+                         Canvas.Left="{Binding X}" 
+                         Canvas.Top="{Binding Y}">
+                            <Ellipse.Fill>
+                                <SolidColorBrush Color="{Binding Color}"/>
+                            </Ellipse.Fill>
+                            <Ellipse.Stroke>
+                                <SolidColorBrush Color="Black"/>
+                            </Ellipse.Stroke>
+                            <Ellipse.StrokeThickness>
+                                1
+                            </Ellipse.StrokeThickness>
+                        </Ellipse>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Canvas>
+
+    </Grid>
+</Window>
